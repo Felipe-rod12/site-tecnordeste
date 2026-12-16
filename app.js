@@ -7,17 +7,53 @@
     });
   };
 
-  // WhatsApp
-  var num = String(C.whatsapp || '').replace(/\D/g, '');
-  if (num) {
-    var link = 'https://wa.me/' + num + '?text=' + encodeURIComponent(C.mensagemWhatsapp || '');
-    $$('[data-wa]').forEach(function (a) { a.href = link; a.target = '_blank'; a.rel = 'noopener'; });
-  }
+  // Contatos e WhatsApp
+  var contatos = (C.contatos || []).filter(function (c) { return c && (c.whatsapp || c.telefone); });
+  var soNum = function (c) {
+    var n = String(c.whatsapp || c.telefone || '').replace(/\D/g, '');
+    return n.indexOf('55') === 0 ? n : '55' + n;
+  };
+  var waLink = function (c) {
+    return 'https://wa.me/' + soNum(c) + '?text=' + encodeURIComponent(C.mensagemWhatsapp || '');
+  };
+  var modal = document.getElementById('waModal');
+  var ultimoFoco = null;
+  var abreModal = function () {
+    ultimoFoco = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var b = modal.querySelector('.wa-op'); if (b) b.focus();
+  };
+  var fechaModal = function () {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (ultimoFoco) ultimoFoco.focus();
+  };
+  document.getElementById('waOpcoes').innerHTML = contatos.map(function (c) {
+    return '<a class="wa-op" href="' + esc(waLink(c)) + '" target="_blank" rel="noopener">' +
+      '<span class="avatar">' + esc((c.nome || '?').charAt(0)) + '</span>' +
+      '<span><b>' + esc(c.nome) + '</b><small>' + esc(c.telefone || '') + '</small></span>' +
+      '<svg aria-hidden="true"><use href="#i-wa"/></svg></a>';
+  }).join('');
+  $$('[data-wa]').forEach(function (a) {
+    if (contatos.length === 1) { a.href = waLink(contatos[0]); a.target = '_blank'; a.rel = 'noopener'; return; }
+    if (!contatos.length) return;
+    a.addEventListener('click', function (e) { e.preventDefault(); abreModal(); });
+  });
+  $$('#waOpcoes a').forEach(function (a) { a.addEventListener('click', fechaModal); });
+  document.getElementById('waFechar').addEventListener('click', fechaModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) fechaModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) fechaModal(); });
 
-  // Dados de contato
-  var tel = String(C.telefone || '');
-  $$('[data-tel]').forEach(function (a) { a.textContent = tel; a.href = 'tel:+55' + tel.replace(/\D/g, ''); });
-  $$('[data-email]').forEach(function (a) { a.textContent = C.email || ''; a.href = 'mailto:' + (C.email || ''); });
+  var lt = document.getElementById('listaTel');
+  if (lt) lt.innerHTML = contatos.map(function (c) {
+    return '<span class="pessoa">' + esc(c.nome) + ': <a href="tel:+' + soNum(c) + '">' + esc(c.telefone) + '</a> · <a href="' + esc(waLink(c)) + '" target="_blank" rel="noopener">WhatsApp</a></span>';
+  }).join('');
+  var emails = (C.emails || []).filter(Boolean);
+  C.emails = emails.length ? emails : '';
+  var le = document.getElementById('listaEmail');
+  if (le) le.innerHTML = emails.map(function (m) { return '<a class="pessoa" href="mailto:' + esc(m) + '">' + esc(m) + '</a>'; }).join('');
+
   $$('[data-horario]').forEach(function (e) { e.textContent = C.horario || ''; });
   $$('[data-cnpj]').forEach(function (e) { e.textContent = C.cnpj || ''; });
   $$('[data-end]').forEach(function (e) { if (C.endereco) e.textContent = C.endereco; });

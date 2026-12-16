@@ -5,12 +5,15 @@
   Textos ficam entre aspas. Para deixar algo de fora, use "".
 */
 window.TECNORDESTE = {
-  // WhatsApp: só números, com 55 + DDD. Ex.: "5585998568736"
-  whatsapp: "5585998568736",
+  // Contatos: aparecem no botão do WhatsApp (a pessoa escolhe com quem falar) e no contato.
+  // whatsapp: só números, com 55 + DDD. Ex.: "5585998568736"
+  contatos: [
+    { nome: "Matheus Yuri", telefone: "(85) 99856-8736", whatsapp: "5585998568736" },
+    { nome: "João Bosco",   telefone: "(85) 99840-4975", whatsapp: "5585998404975" }
+  ],
   mensagemWhatsapp: "Olá! Vim pelo site da Tecnordeste e gostaria de solicitar um orçamento.",
 
-  telefone: "(85) 99856-8736",
-  email: "",                  // ex.: "contato@tecnordeste.com.br"
+  emails: ["tecnordestec@gmail.com", "tecnordesteconsult@gmail.com"],
   instagram: "https://www.instagram.com/tecnordeste_consultoriaa/",
   horario: "Segunda a sexta, das 7h às 18h",
   cnpj: "51.738.445/0001-04",
@@ -48,7 +51,7 @@ window.TECNORDESTE = {
   // e apague "exemplo: true" para sumir o aviso de imagens ilustrativas.
   projetos: [
     { foto: "https://images.unsplash.com/photo-1772852311587-329719989e2b?w=900&h=675&fit=crop&q=75&auto=format", tipo: "Asfalto", titulo: "Pavimentação asfáltica", exemplo: true },
-    { foto: "https://images.unsplash.com/photo-1784454936344-e310462059b8?w=900&h=675&fit=crop&q=75&auto=format", tipo: "Asfalto", titulo: "Compactação de revestimento", exemplo: true },
+    { foto: "https://images.unsplash.com/photo-1772852340517-b11ec88979fc?w=900&h=675&fit=crop&q=75&auto=format", tipo: "Asfalto", titulo: "Execução de revestimento", exemplo: true },
     { foto: "https://images.unsplash.com/photo-1774931363306-5a896cd4dd02?w=900&h=675&fit=crop&q=75&auto=format", tipo: "Concreto", titulo: "Concretagem de laje", exemplo: true },
     { foto: "https://images.unsplash.com/photo-1782442002533-1aec0cf5a9d8?w=900&h=675&fit=crop&q=75&auto=format", tipo: "Solos", titulo: "Compactação de base e sub-base", exemplo: true },
     { foto: "https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?w=900&h=675&fit=crop&q=75&auto=format", tipo: "Concreto", titulo: "Estrutura de edificação", exemplo: true },

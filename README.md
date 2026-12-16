@@ -6,8 +6,8 @@ Site institucional da Tecnordeste - Laboratório de Solos, Concreto e Asfalto (F
 
 Quase tudo que muda com frequência fica no arquivo **`conteudo.js`**:
 
-- `whatsapp`: número com 55 + DDD, só números (ex.: `5585998568736`)
-- `telefone`, `email`, `horario`, `cnpj`, `instagram`
+- `contatos`: nome, telefone e WhatsApp de cada pessoa (o botão do WhatsApp mostra as opções para escolher)
+- `emails`, `horario`, `cnpj`, `instagram`
 - `avaliacoes`: as avaliações do Google exibidas no site
 - `notaGoogle` e `totalAvaliacoes`
 - `projetos`: fotos de obras (hoje com fotos de exemplo do Unsplash; troque pelas reais). Coloque a imagem em `img/projetos/` e adicione uma linha, por exemplo:
