@@ -90,6 +90,11 @@ svg{width:1em;height:1em}
 .servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .srv{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column}
 .srv img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.mosaico{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:4/3;background:var(--card)}
+.mosaico figure{position:relative;margin:0;overflow:hidden}
+.mosaico figure:first-child{grid-row:1/3}
+.mosaico img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.mosaico figcaption{position:absolute;left:8px;bottom:8px;background:rgba(30,25,23,.78);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px}
 .srv-txt{padding:22px 24px 26px;border-top:5px solid var(--pessego)}
 .srv:nth-child(2) .srv-txt{border-color:var(--cinza)}
 .srv:nth-child(3) .srv-txt{border-color:var(--malva)}
