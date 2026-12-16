@@ -233,14 +233,13 @@ svg{width:1em;height:1em}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.revela{opacity:1;transform:none}}
 
 
-/* topo em duas colunas no computador: texto à esquerda, fachada à direita */
+/* topo no computador: foto inteira, texto à direita */
 @media (min-width:961px){
-  .hero{background:var(--escuro)}
-  .hero-foto{left:44%}
-  .hero-foto img{object-position:50% 45%}
-  .hero::before{background:linear-gradient(90deg,var(--escuro) 0%,var(--escuro) 44%,rgba(43,38,36,0) 54%)}
-  .hero-in>*{max-width:min(560px,40vw)}
-  .hero h1{font-size:clamp(34px,3.4vw,54px);max-width:min(560px,40vw)}
+  .hero-foto img{object-position:35% 40%}
+  .hero::before{background:linear-gradient(180deg,rgba(30,25,23,.55),rgba(30,25,23,0) 20%),linear-gradient(270deg,rgba(30,25,23,.9) 0%,rgba(30,25,23,.75) 38%,rgba(30,25,23,.15) 62%,rgba(30,25,23,.05) 100%)}
+  .hero-in{display:flex;justify-content:flex-end}
+  .hero-txt{width:min(560px,46%)}
+  .hero h1{font-size:clamp(34px,3.4vw,54px);max-width:none}
 }
 
 /* responsivo */
