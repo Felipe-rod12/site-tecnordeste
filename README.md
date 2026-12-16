@@ -1,0 +1,22 @@
+# Site da Tecnordeste
+
+Site institucional da Tecnordeste - Laboratório de Solos, Concreto e Asfalto (Fortaleza - CE).
+
+## Como editar
+
+Quase tudo que muda com frequência fica no arquivo **`conteudo.js`**:
+
+- `whatsapp`: número com 55 + DDD, só números (ex.: `5585998568736`)
+- `telefone`, `email`, `horario`, `cnpj`, `instagram`
+- `avaliacoes`: as avaliações do Google exibidas no site
+- `notaGoogle` e `totalAvaliacoes`
+- `projetos`: fotos de obras (hoje com fotos de exemplo do Unsplash; troque pelas reais). Coloque a imagem em `img/projetos/` e adicione uma linha, por exemplo:
+  `{ foto: "img/projetos/obra-1.jpg", titulo: "Pavimentação - Av. X", tipo: "Asfalto" }`
+
+Campos vazios (`""`) ficam escondidos no site.
+
+Textos dos serviços, "Quem somos" e perguntas frequentes ficam no `index.html`. Cores e layout ficam no `style.css`.
+
+## Publicação
+
+O site é publicado pelo GitHub Pages a partir da branch `main` (pasta raiz). Depois de salvar uma alteração no GitHub, o site atualiza em cerca de 1 minuto.
