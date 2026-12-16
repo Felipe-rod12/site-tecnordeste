@@ -233,15 +233,6 @@ svg{width:1em;height:1em}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.revela{opacity:1;transform:none}}
 
 
-/* topo no computador: foto inteira, texto à direita */
-@media (min-width:961px){
-  .hero-foto img{object-position:35% 40%}
-  .hero::before{background:linear-gradient(180deg,rgba(30,25,23,.55),rgba(30,25,23,0) 20%),linear-gradient(270deg,rgba(30,25,23,.9) 0%,rgba(30,25,23,.75) 38%,rgba(30,25,23,.15) 62%,rgba(30,25,23,.05) 100%)}
-  .hero-in{display:flex;justify-content:flex-end}
-  .hero-txt{width:min(560px,46%)}
-  .hero h1{font-size:clamp(34px,3.4vw,54px);max-width:none}
-}
-
 /* responsivo */
 @media (max-width:1060px){
   .faixa-in{grid-template-columns:repeat(2,1fr)}
