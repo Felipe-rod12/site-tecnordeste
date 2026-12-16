@@ -20,3 +20,5 @@ Textos dos serviços, "Quem somos" e perguntas frequentes ficam no `index.html`.
 ## Publicação
 
 O site é publicado pelo GitHub Pages a partir da branch `main` (pasta raiz). Depois de salvar uma alteração no GitHub, o site atualiza em cerca de 1 minuto.
+
+Depois de alterar `style.css`, `app.js` ou `conteudo.js`, aumente o número `?v=` nos links do `index.html` para que os visitantes recebam a versão nova sem precisar limpar o cache.
